@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}الدورات - MiniLearn{% endblock %}
+{% block content %}
+<h2>الدورات المتاحة</h2>
+
+{% if courses %}
+<div class="course-grid">
+    {% for course in courses %}
+    <div class="course-card">
+        <h3>{{ course.title }}</h3>
+        <p class="instructor">المدرّس: {{ course.instructor_name }}</p>
+        <p>{{ course.description }}</p>
+        <div class="card-footer">
+            {% if course.id in enrolled_ids %}
+                <span class="badge">مسجّل ✓</span>
+            {% endif %}
+            <a class="btn" href="{{ url_for('course_detail', course_id=course.id) }}">عرض التفاصيل</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>لا توجد دورات متاحة حالياً.</p>
+{% endif %}
+{% endblock %}

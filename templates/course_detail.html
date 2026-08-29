@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }} - MiniLearn{% endblock %}
+{% block content %}
+<a href="{{ url_for('dashboard') }}">&larr; رجوع للدورات</a>
+<h2>{{ course.title }}</h2>
+<p class="instructor">المدرّس: {{ course.instructor_name }}</p>
+<p>{{ course.description }}</p>
+
+{% if current_role == 'student' and not is_enrolled %}
+<form method="POST" action="{{ url_for('enroll', course_id=course.id) }}">
+    <button type="submit" class="btn">سجّل في هذه الدورة</button>
+</form>
+{% endif %}
+
+<hr>
+<h3>محتوى الدورة</h3>
+
+{% if can_view_materials %}
+    {% if materials %}
+    <ul class="material-list">
+        {% for m in materials %}
+        <li><a href="{{ url_for('download_material', filename=m.filename) }}">{{ m.original_name }}</a></li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>لا يوجد محتوى مرفوع بعد.</p>
+    {% endif %}
+{% else %}
+    <p class="locked">🔒 سجّل في الدورة لعرض المحتوى.</p>
+{% endif %}
+
+{% if current_role == 'instructor' %}
+<hr>
+<h4>رفع ملف جديد</h4>
+<form method="POST" action="{{ url_for('upload_material', course_id=course.id) }}" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button type="submit" class="btn">رفع</button>
+</form>
+{% endif %}
+{% endblock %}

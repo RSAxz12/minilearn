@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}دورة جديدة - MiniLearn{% endblock %}
+{% block content %}
+<div class="auth-card">
+    <h2>إضافة دورة جديدة</h2>
+    <form method="POST">
+        <label>عنوان الدورة</label>
+        <input type="text" name="title" required>
+
+        <label>الوصف</label>
+        <textarea name="description" rows="4"></textarea>
+
+        <button type="submit">إضافة</button>
+    </form>
+</div>
+{% endblock %}

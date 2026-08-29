@@ -1,0 +1,113 @@
+* { box-sizing: border-box; }
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    color: #222;
+}
+.navbar {
+    background: #1f2937;
+    color: white;
+    padding: 14px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.navbar .brand {
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    text-decoration: none;
+}
+.nav-links a {
+    color: #d1d5db;
+    text-decoration: none;
+    margin-inline-start: 18px;
+}
+.nav-links a:hover { color: white; }
+.nav-user { color: #9ca3af; margin-inline-start: 18px; }
+
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.auth-card {
+    background: white;
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+.auth-card h2 { margin-top: 0; }
+.auth-card form { display: flex; flex-direction: column; gap: 10px; }
+.auth-card label { font-size: 13px; color: #555; margin-top: 6px; }
+.auth-card input, .auth-card select, textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+.auth-card button, .btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+}
+.auth-card button:hover, .btn:hover { background: #1d4ed8; }
+.switch-link { font-size: 13px; margin-top: 14px; }
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+.course-card {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.course-card h3 { margin: 0 0 6px; }
+.instructor { color: #6b7280; font-size: 13px; }
+.card-footer {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.badge {
+    background: #dcfce7;
+    color: #166534;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.material-list { list-style: none; padding: 0; }
+.material-list li {
+    background: white;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+}
+.material-list a { color: #2563eb; text-decoration: none; }
+.locked { color: #b91c1c; }
+
+.flash-container { margin-bottom: 16px; }
+.flash {
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+.flash-success { background: #dcfce7; color: #166534; }
+.flash-error { background: #fee2e2; color: #991b1b; }

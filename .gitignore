@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+minilearn.db
+uploads/*
+!uploads/.gitkeep
+.venv/
+venv/

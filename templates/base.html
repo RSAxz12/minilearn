@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MiniLearn{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="brand" href="{{ url_for('dashboard') if current_user else url_for('login') }}">MiniLearn</a>
+        <div class="nav-links">
+            {% if current_user %}
+                <span class="nav-user">{{ current_user }} ({{ current_role }})</span>
+                {% if current_role == 'instructor' %}
+                    <a href="{{ url_for('add_course') }}">+ دورة جديدة</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}">تسجيل الخروج</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">تسجيل الدخول</a>
+                <a href="{{ url_for('register') }}">إنشاء حساب</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
